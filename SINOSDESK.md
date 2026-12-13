@@ -1,0 +1,61 @@
+# sinosDesk
+
+Cliente de acesso remoto baseado no [RustDesk](https://github.com/rustdesk/rustdesk) (AGPL-3.0).
+Este fork só muda nome, logo e servidor padrão; o código-fonte continua aberto aqui, como a licença exige.
+
+## O que já foi feito
+
+- Nome do app: `sinosDesk` (em `libs/hbb_common/src/config.rs` → `APP_NAME`, no fork
+  [sinosDesk-hbb_common](https://github.com/brunotrevizani1/sinosDesk-hbb_common)).
+  Os textos da interface que dizem "RustDesk" são trocados automaticamente pelo nome do app.
+- Metadados do `.exe` do Windows (`Cargo.toml`, `flutter/windows/runner/Runner.rc`, `main.cpp`).
+- Workflow `.github/workflows/sinosdesk-windows.yml` que gera o `.exe` do Windows.
+- Arquivos do servidor em `server-oracle/`.
+
+## 1. Servidor na Oracle Cloud (gratuito)
+
+1. Crie conta em https://cloud.oracle.com (pede cartão só para verificação; Always Free não cobra).
+2. **Compute → Instances → Create instance**
+   - Image: **Ubuntu 22.04 ou 24.04**
+   - Shape: **VM.Standard.A1.Flex** (ARM, 1 OCPU / 6 GB já sobra) ou **VM.Standard.E2.1.Micro**
+   - Baixe a chave SSH que ela gerar.
+3. **Liberar portas na Oracle** (além do firewall da VM):
+   Instance → Subnet → Security List → *Add Ingress Rules*:
+   - Source `0.0.0.0/0`, TCP, portas `21114-21119`
+   - Source `0.0.0.0/0`, UDP, porta `21116`
+4. Entre na VM e rode o instalador:
+   ```bash
+   ssh -i chave.key ubuntu@IP_DA_VM
+   git clone https://github.com/brunotrevizani1/sinosDesk.git --depth 1 --no-recurse-submodules
+   bash sinosDesk/server-oracle/instalar.sh
+   ```
+   No final ele mostra o **IP** e a **Chave**.
+
+> Dica: em *Networking → Reserved Public IPs* reserve o IP, para ele não mudar.
+
+## 2. Colocar o servidor dentro do app
+
+No fork `sinosDesk-hbb_common`, arquivo `src/config.rs`:
+
+```rust
+pub const RENDEZVOUS_SERVERS: &[&str] = &["IP_DA_ORACLE"];
+pub const RS_PUB_KEY: &str = "CHAVE_DO_SERVIDOR";
+```
+
+Depois atualize o submódulo aqui (`git submodule update --remote libs/hbb_common`, commit e push)
+e rode o build de novo.
+
+## 3. Logo
+
+Troque estes arquivos (mantendo nome e tamanho):
+
+- `res/icon.ico`, `res/tray-icon.ico`, `res/icon.png`, `res/32x32.png`, `res/64x64.png`, `res/128x128.png`, `res/128x128@2x.png`
+- `flutter/windows/runner/resources/app_icon.ico`
+- `flutter/assets/icon.svg`
+
+## 4. Gerar o .exe
+
+GitHub → aba **Actions** → **sinosDesk Windows build** → **Run workflow**.
+Leva ~40–60 min. No final, em *Artifacts*, baixe `sinosDesk-windows-x86_64`.
+
+O `.exe` não é assinado digitalmente, então o Windows SmartScreen/antivírus pode avisar na primeira vez.
