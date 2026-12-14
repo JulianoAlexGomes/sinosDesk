@@ -4,6 +4,8 @@ name: sinosDesk Windows build
 
 on:
   workflow_dispatch:
+  push:
+    branches: [build]
 
 env:
   SCITER_RUST_VERSION: "1.75"
@@ -133,6 +135,8 @@ jobs:
           popd
           mkdir -p ./out
           mv ./target/release/rustdesk-portable-packer.exe ./out/sinosDesk-${{ env.VERSION }}-x86_64.exe
+          # A file name ending in "install.exe" makes the app open straight on the install screen.
+          cp ./out/sinosDesk-${{ env.VERSION }}-x86_64.exe ./out/sinosDesk-${{ env.VERSION }}-x86_64-install.exe
 
       - name: Upload exe
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

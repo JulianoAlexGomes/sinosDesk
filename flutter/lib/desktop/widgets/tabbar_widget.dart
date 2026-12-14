@@ -535,7 +535,13 @@ class _DesktopTabState extends State<DesktopTab>
                 SizedBox(
                   height:
                       showBottomDivider ? _kTabBarHeight - 1 : _kTabBarHeight,
-                  child: _buildBar(),
+                  child: tabType == DesktopTabType.main
+                      ? Theme(
+                          data: MyTheme.darkTheme,
+                          child: ColoredBox(
+                              color: const Color(0xFF0B1F3C),
+                              child: _buildBar()))
+                      : _buildBar(),
                 ),
                 if (showBottomDivider)
                   const Divider(

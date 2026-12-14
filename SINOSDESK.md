@@ -59,3 +59,9 @@ GitHub → aba **Actions** → **sinosDesk Windows build** → **Run workflow**.
 Leva ~40–60 min. No final, em *Artifacts*, baixe `sinosDesk-windows-x86_64`.
 
 O `.exe` não é assinado digitalmente, então o Windows SmartScreen/antivírus pode avisar na primeira vez.
+
+## Visual
+
+- Tela inicial: `flutter/lib/desktop/widgets/sinos_home.dart`.
+- Acesso por clique é o padrão (`approve-mode` em `src/common.rs`). Para acesso sem ninguém no PC, configure senha em Configurações → Segurança.
+- O build também roda com push no branch `build`: `git push origin master:build`.
