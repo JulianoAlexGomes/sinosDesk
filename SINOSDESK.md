@@ -65,3 +65,13 @@ O `.exe` não é assinado digitalmente, então o Windows SmartScreen/antivírus 
 - Tela inicial: `flutter/lib/desktop/widgets/sinos_home.dart`.
 - Acesso por clique é o padrão (`approve-mode` em `src/common.rs`). Para acesso sem ninguém no PC, configure senha em Configurações → Segurança.
 - O build também roda com push no branch `build`: `git push origin master:build`.
+
+## Build do Mac
+
+- Actions → **sinosDesk macOS build** (também roda no push do branch `build`). Gera `sinosDesk-macos-apple-silicon` (M1 ou mais novo) e `sinosDesk-macos-intel`.
+- O app não tem assinatura da Apple: na primeira abertura, Ajustes → Privacidade e Segurança → **Abrir Mesmo Assim**.
+- Arraste para **Aplicativos** e libere Gravação de Tela, Acessibilidade e Monitoramento de Entrada.
+
+## Recursos desligados
+
+Em `load_custom_client` (`src/common.rs`): impressora remota e conta/login.

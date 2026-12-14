@@ -2521,6 +2521,24 @@ pub fn load_custom_client() {
         .write()
         .unwrap()
         .insert("approve-mode".to_owned(), "click".to_owned());
+    // sinosDesk: no remote printing. Hide its settings tab, never accept or act on print jobs.
+    config::BUILTIN_SETTINGS.write().unwrap().insert(
+        keys::OPTION_HIDE_REMOTE_PRINTER_SETTINGS.to_owned(),
+        "Y".to_owned(),
+    );
+    config::OVERWRITE_SETTINGS.write().unwrap().insert(
+        keys::OPTION_ENABLE_REMOTE_PRINTER.to_owned(),
+        "N".to_owned(),
+    );
+    config::OVERWRITE_LOCAL_SETTINGS.write().unwrap().insert(
+        keys::OPTION_PRINTER_INCOMING_JOB_ACTION.to_owned(),
+        "dismiss".to_owned(),
+    );
+    // sinosDesk: no user accounts, so no Account tab or login.
+    config::HARD_SETTINGS
+        .write()
+        .unwrap()
+        .insert("disable-account".to_owned(), "Y".to_owned());
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());

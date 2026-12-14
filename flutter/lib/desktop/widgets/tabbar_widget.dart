@@ -965,11 +965,9 @@ class _ListView extends StatelessWidget {
   /// Check whether to show ListView
   ///
   /// Conditions:
-  /// - hide single item when only has one item (home) on [DesktopTabPage].
+  /// - sinosDesk keeps the home tab visible even when it is the only one.
   bool isHideSingleItem() {
-    return state.value.tabs.length == 1 &&
-            controller.tabType == DesktopTabType.main ||
-        controller.tabType == DesktopTabType.install;
+    return controller.tabType == DesktopTabType.install;
   }
 
   onVisibilityChanged(VisibilityInfo info) {
