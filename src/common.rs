@@ -2521,6 +2521,11 @@ pub fn load_custom_client() {
         .write()
         .unwrap()
         .insert("approve-mode".to_owned(), "click".to_owned());
+    // sinosDesk: fit the remote screen to the window instead of panning it with the mouse.
+    config::DEFAULT_DISPLAY_SETTINGS
+        .write()
+        .unwrap()
+        .insert(keys::OPTION_VIEW_STYLE.to_owned(), "adaptive".to_owned());
     // sinosDesk: no remote printing. Hide its settings tab, never accept or act on print jobs.
     config::BUILTIN_SETTINGS.write().unwrap().insert(
         keys::OPTION_HIDE_REMOTE_PRINTER_SETTINGS.to_owned(),

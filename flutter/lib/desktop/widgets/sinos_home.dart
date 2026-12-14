@@ -1,4 +1,6 @@
 // Tela inicial do sinosDesk: tudo centralizado, no visual do sistema da Sinos Service.
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hbb/common.dart';
@@ -84,61 +86,63 @@ class _SinosHomeState extends State<SinosHome> with WindowListener {
         child: Column(
           children: [
             Expanded(
-              child: SingleChildScrollView(
-                child: Stack(
-                  children: [
-                    const Positioned(
-                        top: 0, left: 0, right: 0, child: _Header()),
-                    SizedBox(
-                      width: double.infinity,
-                      child: Column(
-                        children: [
-                          const SizedBox(height: 10),
-                          Image.asset('assets/logo_dark.png',
-                              width: 230, height: 72, fit: BoxFit.contain),
-                          const SizedBox(height: 4),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              _line(),
-                              const SizedBox(width: 10),
-                              const Text('SUPORTE REMOTO',
-                                  style: TextStyle(
-                                      color: Color(0xFFBFDCFF),
-                                      fontSize: 11,
-                                      letterSpacing: 4,
-                                      fontWeight: FontWeight.w700)),
-                              const SizedBox(width: 6),
-                              _line(),
-                            ],
-                          ),
-                          const SizedBox(height: 10),
-                          ConstrainedBox(
-                            constraints:
-                                const BoxConstraints(maxWidth: _width),
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 12),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  _buildIdCard(),
-                                  const SizedBox(height: 10),
-                                  _buildConnectCard(),
-                                  widget.helpCards,
-                                  const SizedBox(height: 10),
-                                  _buildSteps(),
-                                  const SizedBox(height: 10),
-                                  _buildBadges(),
-                                  const SizedBox(height: 10),
-                                ],
+              child: _ScaleUp(
+                child: SingleChildScrollView(
+                  child: Stack(
+                    children: [
+                      const Positioned(
+                          top: 0, left: 0, right: 0, child: _Header()),
+                      SizedBox(
+                        width: double.infinity,
+                        child: Column(
+                          children: [
+                            const SizedBox(height: 10),
+                            Image.asset('assets/logo_dark.png',
+                                width: 230, height: 72, fit: BoxFit.contain),
+                            const SizedBox(height: 4),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                _line(),
+                                const SizedBox(width: 10),
+                                const Text('SUPORTE REMOTO',
+                                    style: TextStyle(
+                                        color: Color(0xFFBFDCFF),
+                                        fontSize: 11,
+                                        letterSpacing: 4,
+                                        fontWeight: FontWeight.w700)),
+                                const SizedBox(width: 6),
+                                _line(),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            ConstrainedBox(
+                              constraints:
+                                  const BoxConstraints(maxWidth: _width),
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 12),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  children: [
+                                    _buildIdCard(),
+                                    const SizedBox(height: 10),
+                                    _buildConnectCard(),
+                                    widget.helpCards,
+                                    const SizedBox(height: 10),
+                                    _buildSteps(),
+                                    const SizedBox(height: 10),
+                                    _buildBadges(),
+                                    const SizedBox(height: 10),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -473,6 +477,27 @@ class _SinosHomeState extends State<SinosHome> with WindowListener {
   }
 }
 
+/// Amplia o conteúdo em janelas maiores que o tamanho padrão, sem distorcer.
+class _ScaleUp extends StatelessWidget {
+  const _ScaleUp({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, box) {
+      final scale =
+          math.min(box.maxWidth / 1033, box.maxHeight / 564).clamp(1.0, 1.8);
+      return FittedBox(
+        fit: BoxFit.fill,
+        child: SizedBox(
+            width: box.maxWidth / scale,
+            height: box.maxHeight / scale,
+            child: child),
+      );
+    });
+  }
+}
 class _Header extends StatelessWidget {
   const _Header();
 
