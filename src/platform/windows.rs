@@ -1844,7 +1844,12 @@ copy /Y \"{tmp_path}\\Uninstall {app_name}.lnk\" \"{path}\\\"
         build_date = crate::BUILD_DATE,
         sleep = if debug { "timeout 300" } else { "" },
         dels = if debug { "" } else { &dels },
-        copy_exe = copy_exe_cmd(&src_exe, &exe, &path)?,
+        // The package ships "rustdesk.exe"; shortcuts and service expect "{app_name}.exe".
+        copy_exe = format!(
+            "{}{}",
+            copy_exe_cmd(&src_exe, &exe, &path)?,
+            rename_exe_cmd(&src_exe, &path)?
+        ),
         import_config = get_import_config(&exe),
     );
     run_cmds(
